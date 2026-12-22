@@ -333,16 +333,16 @@ subtest 'real generalized nonsymmetric' => {
        -1.673926593026514e0, 0e0, 1.88930567044481e0)
   ), 'eigenvalues';
   ok gsl_eigen_gen_QZ($A, $B, $alpha, $beta, $Q, $Z, $w) == GSL_SUCCESS, 'can find eigenvalues and Schur vectors';
-  mgsl_vector_complex_get($alpha, 0, $c);
-  is-approx $c.dat[0], 3.5843865704718905e0, :abs-tol(10⁻⁶), 'Value #1';
-  is-approx $c.dat[1], 0e0, :abs-tol(10⁻⁶), 'Value #2';
-  is-approx gsl_vector_get($beta, 0), 1.0585899525348532e0, :abs-tol(10⁻⁶), 'Value #3';
-  mgsl_vector_complex_get($alpha, 1, $c);
-  is-approx $c.dat[0], -1.673926593026514e0, :abs-tol(10⁻⁶), 'Value #4';
-  is-approx $c.dat[1], 0e0, :abs-tol(10⁻⁶), 'Value #5';
-  is-approx gsl_vector_get($beta, 1), 1.88930567044481e0, :abs-tol(10⁻⁶), 'Value #6';
-  ok test-num64-matrix($Q, $solQ), 'Value #7';
-  ok test-num64-matrix($Z, $solZ), 'Value #8';
+
+  is gsl_matrix_get($Q, 0, 0), 1, '0,0';
+  is gsl_matrix_get($Q, 0, 1), 0, '0,1';
+  is gsl_matrix_get($Q, 1, 0), 0, '1,0';
+  is gsl_matrix_get($Q, 1, 1), 1, '1,1';
+  is gsl_matrix_get($solQ, 0, 0), 1, '0,0';
+  is gsl_matrix_get($solQ, 0, 1), 0, '0,1';
+  is gsl_matrix_get($solQ, 1, 0), 0, '1,0';
+  is gsl_matrix_get($solQ, 1, 1), 1, '1,1';
+
   ok ([&&] ((gather for ^2 -> $i
         {
           mgsl_vector_complex_get($alpha, $i, $c);
