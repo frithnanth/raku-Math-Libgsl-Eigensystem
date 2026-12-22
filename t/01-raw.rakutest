@@ -333,71 +333,131 @@ subtest 'real generalized nonsymmetric' => {
        -1.673926593026514e0, 0e0, 1.88930567044481e0)
   ), 'eigenvalues';
   ok gsl_eigen_gen_QZ($A, $B, $alpha, $beta, $Q, $Z, $w) == GSL_SUCCESS, 'can find eigenvalues and Schur vectors';
-#  ok ([&&] ((gather for ^2 -> $i
-#        {
-#          mgsl_vector_complex_get($alpha, $i, $c);
-#          take $c.dat[0];
-#          take $c.dat[1];
-#          take gsl_vector_get($beta, $i);
-#        }
-#      )
-#      Z≅
-#      (3.5843865704718905e0, 0e0, 1.0585899525348532e0,
-#       -1.673926593026514e0, 0e0, 1.88930567044481e0)
-#    ),
-#    test-num64-matrix($Q, $solQ),
-#    test-num64-matrix($Z, $solZ)
-#  ), 'eigenvalues and Schur vectors';
+  ok ([&&] ((gather for ^2 -> $i
+        {
+          mgsl_vector_complex_get($alpha, $i, $c);
+          take $c.dat[0];
+          take $c.dat[1];
+          take gsl_vector_get($beta, $i);
+        }
+      )
+      Z≅
+      (3.5843865704718905e0, 0e0, 1.0585899525348532e0,
+       -1.673926593026514e0, 0e0, 1.88930567044481e0)
+    ),
+    ([&&] (gsl_matrix_get($Q, 0, 0) ≅ 1e0|-1e0),
+          (gsl_matrix_get($Q, 0, 1) ≅ 0e0),
+          (gsl_matrix_get($Q, 1, 0) ≅ 0e0),
+          (gsl_matrix_get($Q, 1, 1) ≅ 1e0|-1e0),
+    ),
+    ([&&] (gsl_matrix_get($Z, 0, 0) ≅ 1e0|-1e0),
+          (gsl_matrix_get($Z, 0, 1) ≅ 0e0),
+          (gsl_matrix_get($Z, 1, 0) ≅ 0e0),
+          (gsl_matrix_get($Z, 1, 1) ≅ 1e0|-1e0),
+    ),
+  ), 'eigenvalues and Schur vectors';
   lives-ok { gsl_eigen_gen_free($w) }, 'free eigenvalue workspace';
 
   my gsl_eigen_genv_workspace $vw = gsl_eigen_genv_alloc(2);
   isa-ok $vw, Math::Libgsl::Raw::Eigensystem::gsl_eigen_genv_workspace, 'allocate eigenvector workspace';
   ok $vw.size == 2, 'eigenvector workspace size';
   ok gsl_eigen_genv($A, $B, $alpha, $beta, $vm, $vw) == GSL_SUCCESS, 'can find eigenvalues';
-#  ok ([&&] ((gather for ^2 -> $i {
-#              mgsl_vector_complex_get($alpha, $i, $c);
-#              take $c.dat[0];
-#              take $c.dat[1];
-#              take gsl_vector_get($beta, $i)
-#            })
-#            Z≅
-#            (3.5843865704718905e0, 0e0, 1.0585899525348532e0,
-#             -1.673926593026514e0, 0e0, 1.88930567044481e0)
-#    ),
-#    test-complex64-matrix($vm, $solvm)
-#  ), 'eigenvalues';
+  my gsl_complex $zres1 = alloc_gsl_complex;
+  my gsl_complex $zres2 = alloc_gsl_complex;
+  my gsl_complex $zres3 = alloc_gsl_complex;
+  my gsl_complex $zres4 = alloc_gsl_complex;
+  mgsl_matrix_complex_get($vm, 0, 0, $zres1);
+  mgsl_matrix_complex_get($vm, 0, 1, $zres2);
+  mgsl_matrix_complex_get($vm, 1, 0, $zres3);
+  mgsl_matrix_complex_get($vm, 1, 1, $zres4);
+  ok ([&&] ((gather for ^2 -> $i {
+              mgsl_vector_complex_get($alpha, $i, $c);
+              take $c.dat[0];
+              take $c.dat[1];
+              take gsl_vector_get($beta, $i)
+            })
+            Z≅
+            (3.5843865704718905e0, 0e0, 1.0585899525348532e0,
+             -1.673926593026514e0, 0e0, 1.88930567044481e0)
+    ),
+    ([&&] ($zres1.dat[0] ≅ 1e0|-1e0),
+          ($zres1.dat[1] ≅ 0),
+          ($zres2.dat[0] ≅ -0.6834861261734086e0|0.6834861261734086e0),
+          ($zres2.dat[1] ≅ 0),
+          ($zres3.dat[0] ≅ 0),
+          ($zres3.dat[1] ≅ 0),
+          ($zres4.dat[0] ≅ 0.729963502737272e0|-0.729963502737272e0),
+          ($zres4.dat[1] ≅ 0),
+    )
+  ), 'eigenvalues';
   ok gsl_eigen_genv_QZ($A, $B, $alpha, $beta, $vm, $Q, $Z, $vw) == GSL_SUCCESS, 'can find eigenvalues and Schur vectors';
-#  ok ([&&] ((gather for ^2 -> $i {
-#              mgsl_vector_complex_get($alpha, $i, $c);
-#              take $c.dat[0];
-#              take $c.dat[1];
-#              take gsl_vector_get($beta, $i);
-#            })
-#            Z≅
-#            (3.5843865704718905e0, 0e0, 1.0585899525348532e0,
-#             -1.673926593026514e0, 0e0, 1.88930567044481e0)
-#    ),
-#    test-num64-matrix($Q, $solQ),
-#    test-num64-matrix($Z, $solZ),
-#    test-complex64-matrix($vm, $solvm)
-#  ), 'eigenvalues and Schur vectors';
+  mgsl_matrix_complex_get($vm, 0, 0, $zres1);
+  mgsl_matrix_complex_get($vm, 0, 1, $zres2);
+  mgsl_matrix_complex_get($vm, 1, 0, $zres3);
+  mgsl_matrix_complex_get($vm, 1, 1, $zres4);
+  ok ([&&] ((gather for ^2 -> $i {
+              mgsl_vector_complex_get($alpha, $i, $c);
+              take $c.dat[0];
+              take $c.dat[1];
+              take gsl_vector_get($beta, $i);
+            })
+            Z≅
+            (3.5843865704718905e0, 0e0, 1.0585899525348532e0,
+             -1.673926593026514e0, 0e0, 1.88930567044481e0)
+    ),
+    ([&&] (gsl_matrix_get($Q, 0, 0) ≅ 1e0|-1e0),
+          (gsl_matrix_get($Q, 0, 1) ≅ 0e0),
+          (gsl_matrix_get($Q, 1, 0) ≅ 0e0),
+          (gsl_matrix_get($Q, 1, 1) ≅ 1e0|-1e0),
+    ),
+    ([&&] (gsl_matrix_get($Z, 0, 0) ≅ 1e0|-1e0),
+          (gsl_matrix_get($Z, 0, 1) ≅ 0e0),
+          (gsl_matrix_get($Z, 1, 0) ≅ 0e0),
+          (gsl_matrix_get($Z, 1, 1) ≅ 1e0|-1e0),
+    ),
+    ([&&] ($zres1.dat[0] ≅ 1e0|-1e0),
+          ($zres1.dat[1] ≅ 0),
+          ($zres2.dat[0] ≅ -0.6834861261734086e0|0.6834861261734086e0),
+          ($zres2.dat[1] ≅ 0),
+          ($zres3.dat[0] ≅ 0),
+          ($zres3.dat[1] ≅ 0),
+          ($zres4.dat[0] ≅ 0.729963502737272e0|-0.729963502737272e0),
+          ($zres4.dat[1] ≅ 0),
+    )
+  ), 'eigenvalues and Schur vectors';
 
   ok gsl_eigen_genv_sort($alpha, $beta, $vm, GSL_EIGEN_SORT_ABS_ASC) == GSL_SUCCESS, 'can sort eigenvalues and eigenvectors';
   gsl_matrix_complex_swap_columns($solvm, 0, 1);
-#  ok ([&&] ((gather for ^2 -> $i {
-#              mgsl_vector_complex_get($alpha, $i, $c);
-#              take $c.dat[0];
-#              take $c.dat[1];
-#              take gsl_vector_get($beta, $i);
-#            })
-#            Z≅
-#            (-1.673926593026514e0, 0e0, 1.88930567044481e0,
-#             3.5843865704718905e0, 0e0, 1.0585899525348532e0)
-#    ),
-#    test-complex64-matrix($vm, $solvm)
-#  ), 'sorted eigenvalues and eigenvectors';
+  mgsl_matrix_complex_get($vm, 0, 0, $zres1);
+  mgsl_matrix_complex_get($vm, 0, 1, $zres2);
+  mgsl_matrix_complex_get($vm, 1, 0, $zres3);
+  mgsl_matrix_complex_get($vm, 1, 1, $zres4);
+  ok ([&&] ((gather for ^2 -> $i {
+              mgsl_vector_complex_get($alpha, $i, $c);
+              take $c.dat[0];
+              take $c.dat[1];
+              take gsl_vector_get($beta, $i);
+            })
+            Z≅
+            (-1.673926593026514e0, 0e0, 1.88930567044481e0,
+             3.5843865704718905e0, 0e0, 1.0585899525348532e0)
+    ),
+    ([&&] ($zres1.dat[0] ≅ -0.6834861261734086e0|0.6834861261734086e0),
+          ($zres1.dat[1] ≅ 0),
+          ($zres2.dat[0] ≅ 1e0|-1e0),
+          ($zres2.dat[1] ≅ 0),
+          ($zres3.dat[0] ≅ 0.729963502737272e0|-0.729963502737272e0),
+          ($zres3.dat[1] ≅ 0),
+          ($zres4.dat[0] ≅ 0),
+          ($zres4.dat[1] ≅ 0)
+    )
+  ), 'sorted eigenvalues and eigenvectors';
   lives-ok { gsl_eigen_genv_free($vw) }, 'free eigenvector workspace';
 
+  free_gsl_complex($zres1);
+  free_gsl_complex($zres2);
+  free_gsl_complex($zres3);
+  free_gsl_complex($zres4);
   free_gsl_complex($c);
   free_gsl_complex($c0);
   free_gsl_complex($c1);
