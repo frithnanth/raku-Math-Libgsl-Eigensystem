@@ -333,17 +333,19 @@ subtest 'real generalized nonsymmetric' => {
        -1.673926593026514e0, 0e0, 1.88930567044481e0)
   ), 'eigenvalues';
   ok gsl_eigen_gen_QZ($A, $B, $alpha, $beta, $Q, $Z, $w) == GSL_SUCCESS, 'can find eigenvalues and Schur vectors';
-
-my @test = (gather for ^2 -> $i
+  is-approx ((gather for ^2 -> $i
         {
           mgsl_vector_complex_get($alpha, $i, $c);
           take $c.dat[0];
           take $c.dat[1];
           take gsl_vector_get($beta, $i);
         }
-      );
-@test».put;
-
+      )
+      Z≅
+      (3.5843865704718905e0, 0e0, 1.0585899525348532e0,
+       -1.673926593026514e0, 0e0, 1.88930567044481e0),
+      :abs-tol(10⁻⁶)
+  ), 'eigenvalues and Schur vectors';
   ok ([&&] ((gather for ^2 -> $i
         {
           mgsl_vector_complex_get($alpha, $i, $c);
@@ -365,17 +367,6 @@ my @test = (gather for ^2 -> $i
   isa-ok $vw, Math::Libgsl::Raw::Eigensystem::gsl_eigen_genv_workspace, 'allocate eigenvector workspace';
   ok $vw.size == 2, 'eigenvector workspace size';
   ok gsl_eigen_genv($A, $B, $alpha, $beta, $vm, $vw) == GSL_SUCCESS, 'can find eigenvalues';
-
-@test = (gather for ^2 -> $i
-        {
-          mgsl_vector_complex_get($alpha, $i, $c);
-          take $c.dat[0];
-          take $c.dat[1];
-          take gsl_vector_get($beta, $i);
-        }
-      );
-@test».put;
-
   ok ([&&] ((gather for ^2 -> $i {
               mgsl_vector_complex_get($alpha, $i, $c);
               take $c.dat[0];
@@ -389,15 +380,6 @@ my @test = (gather for ^2 -> $i
     test-complex64-matrix($vm, $solvm)
   ), 'eigenvalues';
   ok gsl_eigen_genv_QZ($A, $B, $alpha, $beta, $vm, $Q, $Z, $vw) == GSL_SUCCESS, 'can find eigenvalues and Schur vectors';
-
-@test = (gather for ^2 -> $i {
-              mgsl_vector_complex_get($alpha, $i, $c);
-              take $c.dat[0];
-              take $c.dat[1];
-              take gsl_vector_get($beta, $i);
-            });
-@test».put;
-
   ok ([&&] ((gather for ^2 -> $i {
               mgsl_vector_complex_get($alpha, $i, $c);
               take $c.dat[0];
@@ -415,15 +397,6 @@ my @test = (gather for ^2 -> $i
 
   ok gsl_eigen_genv_sort($alpha, $beta, $vm, GSL_EIGEN_SORT_ABS_ASC) == GSL_SUCCESS, 'can sort eigenvalues and eigenvectors';
   gsl_matrix_complex_swap_columns($solvm, 0, 1);
-
-@test = (gather for ^2 -> $i {
-              mgsl_vector_complex_get($alpha, $i, $c);
-              take $c.dat[0];
-              take $c.dat[1];
-              take gsl_vector_get($beta, $i);
-            });
-@test».put;
-
   ok ([&&] ((gather for ^2 -> $i {
               mgsl_vector_complex_get($alpha, $i, $c);
               take $c.dat[0];
