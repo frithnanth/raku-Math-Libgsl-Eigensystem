@@ -13,6 +13,7 @@ my $*TOLERANCE = 10⁻⁶;
 
 sub test-num64-matrix(gsl_matrix $m1, gsl_matrix $m2 where $m1.size1 == $m2.size1 && $m1.size2 == $m2.size2 --> Bool)
 {
+  my $*TOLERANCE = 10⁻⁶;
   my Bool $result = True;
   for ^$m1.size1 X ^$m1.size2 -> ($i, $j) {
     $result &&= gsl_matrix_get($m1, $i, $j) ≅ gsl_matrix_get($m2, $i, $j);
@@ -22,6 +23,7 @@ sub test-num64-matrix(gsl_matrix $m1, gsl_matrix $m2 where $m1.size1 == $m2.size
 
 sub test-complex64-matrix(gsl_matrix_complex $m1, gsl_matrix_complex $m2 where $m1.size1 == $m2.size1 && $m1.size2 == $m2.size2 --> Bool)
 {
+  my $*TOLERANCE = 10⁻⁶;
   my Bool $result = True;
   my gsl_complex $zres1 = alloc_gsl_complex;
   my gsl_complex $zres2 = alloc_gsl_complex;
