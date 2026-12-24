@@ -1,6 +1,7 @@
 Revision history for Math-Libgsl-Eigensystem
 
 {{$NEXT}}
+    - Add support for MacOS
 
 0.0.3  2022-12-07T19:56:46+01:00
     - Use zef ecosystem

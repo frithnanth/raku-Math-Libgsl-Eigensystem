@@ -166,5 +166,10 @@ COPYRIGHT AND LICENSE
 
 Copyright 2021 Fernando Santagata
 
+CREDITS
+=======
+
+Many to zjmarlow for helping support the MacOS.
+
 This library is free software; you can redistribute it and/or modify it under the Artistic License 2.0.
 

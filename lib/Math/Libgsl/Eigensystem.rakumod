@@ -558,6 +558,10 @@ Fernando Santagata <nando.santagata@gmail.com>
 
 Copyright 2021 Fernando Santagata
 
+=head1 CREDITS
+
+Many to zjmarlow for helping support the MacOS.
+
 This library is free software; you can redistribute it and/or modify it under the Artistic License 2.0.
 
 =end pod
