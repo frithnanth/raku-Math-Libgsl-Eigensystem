@@ -6,9 +6,9 @@
   "build-depends": [
   ],
   "depends": [
-    "Math::Libgsl::Constants",
-    "Math::Libgsl::Complex",
-    "Math::Libgsl::Matrix"
+    "Math::Libgsl::Constants:ver<0.0.14+>",
+    "Math::Libgsl::Complex:ver<0.0.6+>",
+    "Math::Libgsl::Matrix:ver<0.6.4+>"
   ],
   "description": "An interface to libgsl, the Gnu Scientific Library - Eigensystems",
   "license": "Artistic-2.0",

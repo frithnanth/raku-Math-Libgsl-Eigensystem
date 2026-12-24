@@ -5,17 +5,10 @@ unit module Math::Libgsl::Raw::Eigensystem:ver<0.0.3>:auth<zef:FRITH>;
 use NativeCall;
 use Math::Libgsl::Raw::Matrix;
 use Math::Libgsl::Raw::Matrix::Complex64;
+use Math::Libgsl::Constants;
 
 sub LIB {
-  run('/sbin/ldconfig', '-p', :chomp, :out)
-    .out
-    .slurp(:close)
-    .split("\n")
-    .grep(/^ \s+ libgsl\.so\. \d+ /)
-    .sort
-    .head
-    .comb(/\S+/)
-    .head;
+  $DYLIB-LOC
 }
 
 class gsl_eigen_symm_workspace is repr('CStruct') is export {
